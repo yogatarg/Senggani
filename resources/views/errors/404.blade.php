@@ -17,9 +17,9 @@
 
         .halaman-404 .kode-404 {
             font-size: 5.5rem;
-            font-weight: 700;
+            font-weight: 600;
             line-height: 1;
-            color: var(--primary);
+            color: var(--sg-maroon);
             letter-spacing: -0.02em;
         }
 
@@ -27,22 +27,12 @@
             width: 88px;
             height: 88px;
             border-radius: 50%;
-            background: #f9f3f3;
-            color: var(--primary);
+            background: var(--sg-maroon-kabut);
+            color: var(--sg-maroon);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 2.25rem;
-        }
-
-        .halaman-404 .aksi-404 .btn {
-            font-weight: 600;
-            padding: 0.7rem 1.5rem;
-        }
-
-        .halaman-404 .aksi-404 .btn:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 2px;
         }
 
         @media (max-width: 575.98px) {
@@ -66,21 +56,21 @@
         <div class="container" style="max-width: 640px;">
             <div class="ikon-404 mb-4" aria-hidden="true"><i class="fas fa-box-open"></i></div>
             <p class="kode-404 mb-2" aria-hidden="true">404</p>
-            <h1 class="h3 fw-bold mb-3" id="judul-404" style="color:var(--primary);">Halaman tidak ditemukan</h1>
+            <h1 class="h3 mb-3" id="judul-404" style="color:var(--sg-maroon);">Halaman tidak ditemukan</h1>
             <p class="text-muted mb-4">
                 Maaf, halaman yang Anda cari mungkin sudah dipindahkan atau alamatnya salah ketik.
                 Silakan lihat produk kami atau tanyakan langsung lewat WhatsApp.
             </p>
             <div class="aksi-404 d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-2">
-                <a href="{{ route('home') }}" class="btn btn-primary rounded-pill">
-                    <i class="fas fa-home me-2" aria-hidden="true"></i>Ke Beranda
+                <a href="{{ route('home') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-home" aria-hidden="true"></i>Ke Beranda
                 </a>
-                <a href="{{ route('produk.index') }}" class="btn btn-outline-primary rounded-pill">
-                    <i class="fas fa-box me-2" aria-hidden="true"></i>Lihat Produk
+                <a href="{{ route('produk.index') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-box" aria-hidden="true"></i>Lihat Produk
                 </a>
                 <a href="https://wa.me/{{ $waHalaman404 }}?text={{ rawurlencode($pesanWa404) }}" target="_blank"
-                    rel="noopener" class="btn btn-success rounded-pill">
-                    <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Chat WhatsApp
+                    rel="noopener" class="btn btn-primary">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>Chat WhatsApp
                 </a>
             </div>
         </div>

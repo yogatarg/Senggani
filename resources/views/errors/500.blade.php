@@ -1,4 +1,5 @@
-{{-- Halaman 500 mandiri: tanpa layout, tanpa query DB; nomor WA dari config dengan fallback aman --}}
+{{-- Halaman 500 mandiri: tanpa layout, tanpa query DB; nomor WA dari config dengan fallback aman.
+     Font diambil dari partial yang sama dengan layout publik (cukup ganti font di satu tempat). --}}
 <!DOCTYPE html>
 <html lang="id">
 
@@ -6,22 +7,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#4c0404">
+    <meta name="theme-color" content="#701F2D">
     <title>Terjadi Gangguan | Senggani Paperbag &amp; Packaging</title>
     <link rel="icon" href="/favicon.ico" sizes="48x48">
+    @include('web.partials.font')
     <style>
+        :root {
+            --sg-offwhite: #F8F6F0;
+            --sg-maroon: #701F2D;
+            --sg-maroon-tua: #5A1824;
+            --sg-charcoal: #292523;
+            --sg-teks-redup: #5E5753;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            background: #fff;
-            color: #333;
+            font-family: var(--sg-font);
+            background: var(--sg-offwhite);
+            color: var(--sg-charcoal);
             text-align: center;
             padding: 24px;
             box-sizing: border-box;
+            line-height: 1.6;
         }
 
         main {
@@ -30,21 +41,22 @@
 
         .kode {
             font-size: 4.5rem;
-            font-weight: 700;
-            color: #4c0404;
+            font-weight: 600;
+            color: var(--sg-maroon);
             margin: 0 0 8px;
             line-height: 1;
+            letter-spacing: -0.02em;
         }
 
         h1 {
             font-size: 1.5rem;
-            color: #4c0404;
+            font-weight: 600;
+            color: var(--sg-maroon);
             margin: 0 0 12px;
         }
 
         p {
-            color: #6c757d;
-            line-height: 1.6;
+            color: var(--sg-teks-redup);
             margin: 0 0 24px;
         }
 
@@ -56,26 +68,45 @@
         }
 
         a {
-            display: inline-block;
-            padding: 12px 24px;
+            display: inline-flex;
+            align-items: center;
+            min-height: 48px;
+            padding: 0 24px;
+            box-sizing: border-box;
             border-radius: 999px;
             font-weight: 600;
             text-decoration: none;
+            transition: background-color 150ms ease-out, color 150ms ease-out;
         }
 
         a:focus-visible {
-            outline: 3px solid #d4a853;
-            outline-offset: 2px;
+            outline: 3px solid var(--sg-maroon);
+            outline-offset: 3px;
         }
 
         .utama {
-            background: #4c0404;
-            color: #fff;
+            background: var(--sg-maroon);
+            color: var(--sg-offwhite);
+        }
+
+        .utama:hover {
+            background: var(--sg-maroon-tua);
         }
 
         .wa {
-            background: #198754;
-            color: #fff;
+            border: 1.5px solid var(--sg-maroon);
+            color: var(--sg-maroon);
+        }
+
+        .wa:hover {
+            background: var(--sg-maroon);
+            color: var(--sg-offwhite);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            a {
+                transition: none;
+            }
         }
     </style>
 </head>
