@@ -1000,10 +1000,6 @@
                             href="{{ route('home') }}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}"
-                            href="{{ route('kategori.index') }}">Kategori</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('produk.*') ? 'active' : '' }}"
                             href="{{ route('produk.index') }}">Produk</a>
                     </li>
@@ -1064,7 +1060,6 @@
                     <h5>Menu</h5>
                     <ul class="list-unstyled" style="font-size:0.9rem;">
                         <li class="mb-1"><a href="{{ route('home') }}">Home</a></li>
-                        <li class="mb-1"><a href="{{ route('kategori.index') }}">Kategori</a></li>
                         <li class="mb-1"><a href="{{ route('produk.index') }}">Produk</a></li>
                         <li class="mb-1"><a
                                 href="{{ request()->routeIs('home') ? '#tentang' : route('home') . '#tentang' }}">Tentang

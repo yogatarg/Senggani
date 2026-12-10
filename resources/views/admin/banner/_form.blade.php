@@ -16,14 +16,16 @@
         <div class="sg-field">
             <label class="sg-label" for="f-judul">Judul <span class="sg-wajib" aria-hidden="true">*</span></label>
             <input type="text" id="f-judul" name="judul" value="{{ old('judul', $bn?->judul) }}" required
-                   class="form-control @error('judul') is-invalid @enderror" @error('judul') aria-invalid="true" aria-describedby="g-judul" @enderror>
+                   class="form-control @error('judul') is-invalid @enderror" aria-describedby="bantu-judul @error('judul') g-judul @enderror" @error('judul') aria-invalid="true" @enderror>
             @include('admin.layouts._galat', ['k' => 'judul'])
+            <p class="sg-bantu" id="bantu-judul">Ideal ≤ 40 karakter agar tampil 2 baris.</p>
         </div>
         <div class="sg-field">
             <label class="sg-label" for="f-deskripsi">Deskripsi <span class="fw-normal sg-muted">(opsional)</span></label>
             <textarea id="f-deskripsi" name="deskripsi" rows="4" class="form-control @error('deskripsi') is-invalid @enderror"
-                      @error('deskripsi') aria-invalid="true" aria-describedby="g-deskripsi" @enderror>{{ old('deskripsi', $bn?->deskripsi) }}</textarea>
+                      aria-describedby="bantu-deskripsi @error('deskripsi') g-deskripsi @enderror" @error('deskripsi') aria-invalid="true" @enderror>{{ old('deskripsi', $bn?->deskripsi) }}</textarea>
             @include('admin.layouts._galat', ['k' => 'deskripsi'])
+            <p class="sg-bantu" id="bantu-deskripsi">Ideal ≤ 120 karakter (maks. 3 baris tampil).</p>
         </div>
         <div class="sg-field">
             <label class="sg-label" for="f-tautan">Tautan <span class="fw-normal sg-muted">(opsional)</span></label>
@@ -59,6 +61,26 @@
                     ? 'Tampil di HP. Rasio 3:4 (tegak), disarankan 1080×1440 px. Kosongkan jika tidak ingin mengganti; wajib diisi bila banner belum punya gambar HP.'
                     : 'Wajib. Tampil di HP. Rasio 3:4 (tegak), disarankan 1080×1440 px.',
             ])
+            <div>
+                @include('admin.katalog._gambar', [
+                    'nama' => 'gambar_kotak',
+                    'label' => 'Foto kotak hero (opsional)',
+                    'rasio' => '4 / 3',
+                    'maks' => '240px',
+                    'src' => $bn?->gambar_kotak ? asset('storage/' . $bn->gambar_kotak) : null,
+                    'ingatkanUlang' => ! $bn,
+                    'bantu' => 'Foto packaging yang tampil di kotak bersudut bulat di samping judul (desktop dan HP). Rasio 4:3, disarankan 1600×1200 px, minimal 1200×900 px, maks 2 MB. Letakkan produk di tengah dan beri ruang ±8% di tepi karena sudut kotak dibulatkan. Bila kosong, gambar desktop dipotong otomatis.' . ($bn?->gambar_kotak ? ' Kosongkan jika tidak ingin mengganti.' : ''),
+                ])
+                @if ($bn?->gambar_kotak)
+                    <div class="sg-field">
+                        <label class="sg-centang" for="f-hapus_gambar_kotak">
+                            <input type="checkbox" id="f-hapus_gambar_kotak" name="hapus_gambar_kotak" value="1" class="form-check-input" @checked(old('hapus_gambar_kotak')) aria-describedby="bantu-hapus-kotak">
+                            <span>Hapus foto kotak hero</span>
+                        </label>
+                        <p class="sg-bantu" id="bantu-hapus-kotak">Beranda kembali memakai gambar desktop yang dipotong otomatis. Diabaikan bila Anda memilih foto baru.</p>
+                    </div>
+                @endif
+            </div>
         </div>
     </section>
 

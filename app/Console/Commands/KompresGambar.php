@@ -24,7 +24,11 @@ class KompresGambar extends Command
 
     // tabel => [kolom => batas ukuran]
     private const SUMBER = [
-        'banner'          => ['gambar' => OlahGambar::BANNER_DESKTOP, 'gambar_mobile' => OlahGambar::BANNER_MOBILE],
+        'banner'          => [
+            'gambar'        => OlahGambar::BANNER_DESKTOP,
+            'gambar_mobile' => OlahGambar::BANNER_MOBILE,
+            'gambar_kotak'  => OlahGambar::BANNER_KOTAK,
+        ],
         'produk'          => ['gambar' => OlahGambar::UMUM],
         'galeri_produk'   => ['nama_file' => OlahGambar::UMUM],
         'kategori_produk' => ['gambar' => OlahGambar::UMUM],

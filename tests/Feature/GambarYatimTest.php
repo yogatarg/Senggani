@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Console\Commands\GambarYatim;
+use App\Models\Banner;
 use App\Models\Produk;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
@@ -48,6 +49,23 @@ class GambarYatimTest extends TestCase
 
         $this->assertFalse($disk->exists('produk/a.jpg'));
         $this->assertFalse($disk->exists('banner/b.jpg'));
+    }
+
+    public function test_foto_kotak_banner_dianggap_dipakai(): void
+    {
+        $disk = Storage::disk('public');
+        foreach (['banner/d.webp', 'banner/m.webp', 'banner/k.webp', 'banner/yatim.webp'] as $f) {
+            $disk->put($f, 'x');
+        }
+        Banner::create([
+            'judul' => 'Uji', 'gambar' => 'banner/d.webp', 'gambar_mobile' => 'banner/m.webp',
+            'gambar_kotak' => 'banner/k.webp', 'aktif' => true,
+        ]);
+
+        $this->artisan('gambar:yatim', ['--hapus' => true])->assertSuccessful();
+
+        $this->assertTrue($disk->exists('banner/k.webp'));
+        $this->assertFalse($disk->exists('banner/yatim.webp'));
     }
 
     public function test_sebagian_yatim_tetap_dihapus_tanpa_paksa(): void

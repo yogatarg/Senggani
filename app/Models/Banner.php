@@ -12,6 +12,7 @@ class Banner extends Model
         'deskripsi',
         'gambar',
         'gambar_mobile',
+        'gambar_kotak',
         'tautan',
         'aktif',
     ];

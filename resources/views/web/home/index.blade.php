@@ -188,12 +188,6 @@
                     </div>
                 @endforelse
             </div>
-
-            <div class="text-center mt-5 fade-up">
-                <a href="{{ route('kategori.index') }}" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-600">
-                    Lihat Semua Kategori <i class="fas fa-arrow-right ms-1"></i>
-                </a>
-            </div>
         </div>
     </section>
 

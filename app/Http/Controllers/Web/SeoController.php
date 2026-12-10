@@ -17,8 +17,8 @@ class SeoController extends Controller
 {
     public function sitemap(): Response
     {
-        $kategori = KategoriProduk::orderBy('id')->get(['slug', 'updated_at']);
-        $produk   = Produk::orderBy('id')->get(['slug', 'updated_at']);
+        $kategori = KategoriProduk::orderBy('id')->get(['id', 'slug', 'updated_at']);
+        $produk   = Produk::orderBy('id')->get(['kategori_id', 'slug', 'updated_at']);
 
         // Halaman daftar dianggap berubah saat ada kategori/produk yang berubah
         $terbaru = collect([$kategori->max('updated_at'), $produk->max('updated_at')])->filter()->max();
@@ -26,11 +26,14 @@ class SeoController extends Controller
         $url = [
             [$this->url('home'), $terbaru],
             [$this->url('produk.index'), $produk->max('updated_at')],
-            [$this->url('kategori.index'), $kategori->max('updated_at')],
         ];
 
+        // Halaman /kategori/x sudah dihapus (301); versi utamanya kini /produk?kategori=x.
+        // lastmod = perubahan terbaru kategori itu atau produk di dalamnya.
+        $produkPerKategori = $produk->groupBy('kategori_id');
         foreach ($kategori as $k) {
-            $url[] = [$this->url('kategori.show', $k->slug), $k->updated_at];
+            $lastmod = collect([$k->updated_at, $produkPerKategori->get($k->id)?->max('updated_at')])->filter()->max();
+            $url[]   = [$this->url('produk.index', ['kategori' => $k->slug]), $lastmod];
         }
 
         foreach ($produk as $p) {
@@ -140,7 +143,7 @@ class SeoController extends Controller
             $md[] = '## Kategori';
             $md[] = '';
             foreach ($kategori as $k) {
-                $md[] = $this->item($k->nama_kategori, $this->url('kategori.show', $k->slug), $this->ringkas($k->deskripsi));
+                $md[] = $this->item($k->nama_kategori, $this->url('produk.index', ['kategori' => $k->slug]), $this->ringkas($k->deskripsi));
             }
             $md[] = '';
         }

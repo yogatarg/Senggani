@@ -53,7 +53,7 @@
 
     $remah = [['name' => 'Home', 'item' => $keAbsolut(route('home'))]];
     if ($produk->kategori) {
-        $remah[] = ['name' => $produk->kategori->nama_kategori, 'item' => $keAbsolut(route('kategori.show', $produk->kategori->slug))];
+        $remah[] = ['name' => $produk->kategori->nama_kategori, 'item' => $keAbsolut(route('produk.index', ['kategori' => $produk->kategori->slug]))];
     }
     $remah[] = ['name' => $namaProdukSeo, 'item' => $keAbsolut(route('produk.show', $produk->slug))];
     $breadcrumbSchema = [
@@ -149,7 +149,7 @@
                         </li>
                         @if ($produk->kategori)
                             <li class="breadcrumb-item">
-                                <a href="{{ route('kategori.show', $produk->kategori?->slug) }}" style="color:#6a3131;">
+                                <a href="{{ route('produk.index', ['kategori' => $produk->kategori->slug]) }}" style="color:#6a3131;">
                                     {{ $produk->kategori?->nama_kategori ?? '-' }}
                                 </a>
                             </li>

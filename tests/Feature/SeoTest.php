@@ -43,11 +43,30 @@ class SeoTest extends TestCase
 
         $this->assertContains('https://contoh-senggani.id/', $loc);
         $this->assertContains('https://contoh-senggani.id/produk', $loc);
-        $this->assertContains('https://contoh-senggani.id/kategori', $loc);
-        $this->assertContains('https://contoh-senggani.id/kategori/paperbag', $loc);
+        $this->assertContains('https://contoh-senggani.id/produk?kategori=paperbag', $loc);
         $this->assertContains('https://contoh-senggani.id/produk/paperbag-kraft', $loc);
 
+        // Halaman kategori lama (301) tidak boleh ada di sitemap
+        $this->assertEmpty(array_filter($loc, fn ($u) => str_contains($u, '/kategori')));
+
         $response->assertSee('<lastmod>' . $produk->fresh()->updated_at->toAtomString() . '</lastmod>', false);
+    }
+
+    public function test_sitemap_lastmod_kategori_ikut_produk_terbaru_di_dalamnya(): void
+    {
+        $kategori = KategoriProduk::factory()->create(['slug' => 'dus', 'updated_at' => '2026-01-01 08:00:00']);
+        Produk::factory()->create(['kategori_id' => $kategori->id, 'updated_at' => '2026-11-05 09:00:00']);
+
+        $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
+
+        $lastmod = null;
+        foreach ($xml->url as $u) {
+            if ((string) $u->loc === 'https://contoh-senggani.id/produk?kategori=dus') {
+                $lastmod = (string) $u->lastmod;
+            }
+        }
+
+        $this->assertSame(\Illuminate\Support\Carbon::parse('2026-11-05 09:00:00')->toAtomString(), $lastmod);
     }
 
     public function test_robots_txt_mengizinkan_bot_ai_menutup_admin_dan_menunjuk_sitemap(): void
@@ -88,7 +107,7 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('https://wa.me/' . config('usaha.whatsapp'), $isi);
         $this->assertStringContainsString(config('usaha.email'), $isi);
         $this->assertStringContainsString('Kotagede', $isi);
-        $this->assertStringContainsString('- [Dus Kemasan](https://contoh-senggani.id/kategori/dus-kemasan)', $isi);
+        $this->assertStringContainsString('- [Dus Kemasan](https://contoh-senggani.id/produk?kategori=dus-kemasan)', $isi);
         $this->assertStringContainsString(
             '- [Dus Makanan](https://contoh-senggani.id/produk/dus-makanan): Kategori: Dus Kemasan. Min. pesan 500 pcs. Dus kraft 250 gsm aman untuk makanan.',
             $isi

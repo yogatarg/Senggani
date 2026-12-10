@@ -1,6 +1,6 @@
-{{-- Kartu kategori — dipakai di home (#kategori) dan halaman daftar kategori. Variabel: $item (KategoriProduk + produk_count) --}}
+{{-- Kartu kategori — dipakai di home (#kategori); menuju /produk?kategori=<slug>. Variabel: $item (KategoriProduk + produk_count) --}}
 <div class="col-6 col-md-4 col-lg-2 fade-up">
-    <a href="{{ route('kategori.show', $item->slug) }}" class="kategori-card kartu-kategori">
+    <a href="{{ route('produk.index', ['kategori' => $item->slug]) }}" class="kategori-card kartu-kategori">
         <div class="card text-center h-100">
 
             {{-- Gambar kategori --}}

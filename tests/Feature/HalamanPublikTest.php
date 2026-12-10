@@ -20,14 +20,16 @@ class HalamanPublikTest extends TestCase
             ->assertSee('Paperbag Kraft Uji');
     }
 
-    public function test_halaman_kategori_tampil(): void
+    public function test_filter_kategori_di_produk_tampil(): void
     {
         $kategori = KategoriProduk::factory()->create(['slug' => 'paperbag-uji']);
         Produk::factory()->create(['kategori_id' => $kategori->id, 'nama_produk' => 'Produk Kategori Uji']);
 
-        $this->get('/kategori/paperbag-uji')
+        $this->get('/produk?kategori=paperbag-uji')
             ->assertOk()
-            ->assertSee('Produk Kategori Uji');
+            ->assertSee('Produk Kategori Uji')
+            // Canonical menunjuk ke dirinya sendiri (bukan lagi /kategori/x)
+            ->assertSee('<link rel="canonical" href="' . url('/produk?kategori=paperbag-uji') . '">', false);
     }
 
     public function test_halaman_produk_tampil(): void
@@ -39,9 +41,9 @@ class HalamanPublikTest extends TestCase
             ->assertSee('Box Uji');
     }
 
-    public function test_slug_kategori_tidak_ada_404(): void
+    public function test_slug_kategori_lama_tidak_ada_dialihkan_ke_produk(): void
     {
-        $this->get('/kategori/tidak-ada')->assertNotFound();
+        $this->get('/kategori/tidak-ada')->assertStatus(301)->assertRedirect(route('produk.index'));
     }
 
     public function test_slug_produk_tidak_ada_404(): void

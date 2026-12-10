@@ -13,17 +13,26 @@ use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\PesananFileController;
 use App\Http\Controllers\Web\HomeController;
-use App\Http\Controllers\Web\KategoriController;
 use App\Http\Controllers\Web\ProdukController;
 use App\Http\Controllers\Web\SeoController;
+use App\Models\KategoriProduk;
 use Illuminate\Support\Facades\Route;
 
 // ── Public Routes ──────────────────────────────────────
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
-Route::get('/kategori/{slug}', [KategoriController::class, 'show'])->name('kategori.show');
 Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
 Route::get('/produk/{slug}', [ProdukController::class, 'show'])->name('produk.show');
+
+// Halaman kategori lama sudah dihapus: alihkan permanen (301) ke daftar produk berfilter.
+// Slug dicek dulu supaya cukup satu lompatan; slug tak dikenal langsung ke /produk.
+Route::permanentRedirect('/kategori', '/produk');
+Route::get('/kategori/{slug}', function (string $slug) {
+    $ada = KategoriProduk::where('slug', $slug)->exists();
+
+    return $ada
+        ? redirect()->route('produk.index', ['kategori' => $slug], 301)
+        : redirect()->route('produk.index', status: 301);
+});
 
 // ── SEO & AI (dinamis agar URL absolut mengikuti APP_URL) ──
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

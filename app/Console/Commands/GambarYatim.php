@@ -31,7 +31,7 @@ class GambarYatim extends Command
     public const UMUR_CACHE_HARI = 30;
 
     private const KOLOM = [
-        'banner'          => ['gambar', 'gambar_mobile'],
+        'banner'          => ['gambar', 'gambar_mobile', 'gambar_kotak'],
         'produk'          => ['gambar'],
         'galeri_produk'   => ['nama_file'],
         'kategori_produk' => ['gambar'],

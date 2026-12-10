@@ -23,9 +23,8 @@
 @endphp
     @section('title', $judulKat)
     @section('meta_description', $metaKat)
-    {{-- /produk?kategori=x (semua halaman) isinya bagian dari /kategori/x yang memuat semua produk kategori itu:
-         halaman kategori adalah versi utama, jadi canonical menunjuk ke sana (judul dibiarkan sama agar sinyal konsisten). --}}
-    @section('canonical', \Illuminate\Support\Str::replaceStart(request()->root(), rtrim(config('app.url'), '/'), route('kategori.show', $kategoriAktif->slug)))
+    {{-- Halaman /kategori/x sudah dihapus (301 ke sini), jadi /produk?kategori=x adalah versi utama:
+         canonical menunjuk ke dirinya sendiri (diatur layout, ?kategori & ?page diizinkan). --}}
 @else
     @php $judulHalaman = 'Produk Kemasan Custom | ' . (config('usaha.nama') ?: 'Senggani Paperbag & Packaging'); @endphp
     @section('title', mb_strlen($judulHalaman . ' Yogyakarta') <= 60 ? $judulHalaman . ' Yogyakarta' : $judulHalaman)

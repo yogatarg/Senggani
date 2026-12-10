@@ -18,9 +18,11 @@ use RuntimeException;
  */
 class OlahGambar
 {
-    // Batas [lebar, tinggi] maksimal per jenis gambar (null = tidak dibatasi)
+    // Batas [lebar, tinggi] maksimal per jenis gambar (null = tidak dibatasi).
+    // Kunci 'potong' => true: gambar dipotong di tengah ke rasio lebar:tinggi dulu, baru diperkecil.
     public const BANNER_DESKTOP = [1920, null];
     public const BANNER_MOBILE  = [1080, 1440];
+    public const BANNER_KOTAK   = [1600, 1200, 'potong' => true]; // foto kotak hero beranda, 4:3
     public const UMUM           = [1200, 1200]; // produk, galeri, kategori
     public const PESANAN        = [2000, 2000]; // mockup/referensi order (detail perlu terbaca produksi)
 
@@ -79,6 +81,10 @@ class OlahGambar
         [$maksLebar, $maksTinggi] = [$batas[0] ?? null, $batas[1] ?? null];
         if ($orientasi >= 5 && $orientasi <= 8) {
             [$maksLebar, $maksTinggi] = [$maksTinggi, $maksLebar];
+        }
+
+        if (! empty($batas['potong']) && $maksLebar && $maksTinggi) {
+            $gambar = $this->potongRasio($gambar, $maksLebar / $maksTinggi);
         }
 
         $gambar = $this->perkecil($gambar, $maksLebar, $maksTinggi);
@@ -198,6 +204,34 @@ class OlahGambar
         }
 
         return $hasil;
+    }
+
+    // Potong bagian tengah agar rasio lebar:tinggi sesuai (mis. 4:3); tanpa mengubah skala
+    private function potongRasio(GdImage $gambar, float $rasio): GdImage
+    {
+        $lebar  = imagesx($gambar);
+        $tinggi = imagesy($gambar);
+
+        if (abs($lebar / $tinggi - $rasio) < 0.01) {
+            return $gambar; // sudah sesuai (selisih pembulatan diabaikan)
+        }
+
+        if ($lebar / $tinggi > $rasio) {
+            $lebarBaru  = max(1, (int) round($tinggi * $rasio));
+            $tinggiBaru = $tinggi;
+        } else {
+            $lebarBaru  = $lebar;
+            $tinggiBaru = max(1, (int) round($lebar / $rasio));
+        }
+
+        $hasil = imagecrop($gambar, [
+            'x'      => intdiv($lebar - $lebarBaru, 2),
+            'y'      => intdiv($tinggi - $tinggiBaru, 2),
+            'width'  => $lebarBaru,
+            'height' => $tinggiBaru,
+        ]);
+
+        return $hasil instanceof GdImage ? $hasil : $gambar;
     }
 
     // Perkecil proporsional agar muat di batas; gambar kecil tidak diperbesar
