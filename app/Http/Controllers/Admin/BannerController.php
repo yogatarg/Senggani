@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\Concerns\UnggahGambar;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Concerns\PesanIndonesia;
+use App\Http\Requests\SimpanTeksHeroRequest;
 use App\Models\Banner;
 use App\Services\OlahGambar;
+use App\Services\TeksHero;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -19,10 +21,22 @@ class BannerController extends Controller
     {
     }
 
-    public function index()
+    public function index(TeksHero $teksHero)
     {
-        $banner = Banner::latest()->get();
-        return view('admin.banner.index', compact('banner'));
+        $banner   = Banner::latest()->get();
+        $teksHero = $teksHero->ambil();
+
+        return view('admin.banner.index', compact('banner', 'teksHero'));
+    }
+
+    // Teks hero beranda (judul + subjudul statis untuk semua slide)
+    public function simpanTeksHero(SimpanTeksHeroRequest $request, TeksHero $teksHero)
+    {
+        $teks = $request->teks();
+        $teksHero->simpan($teks['judul'], $teks['subjudul']);
+
+        return redirect()->route('admin.banner.index')
+            ->with('success', 'Teks hero beranda disimpan.');
     }
 
     public function create()

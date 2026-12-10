@@ -22,11 +22,40 @@
     </div>
 </div>
 
+{{-- Teks hero beranda: statis untuk semua slide (PUT admin.banner.teks-hero: hero_judul, hero_subjudul) --}}
+<form method="POST" action="{{ route('admin.banner.teks-hero') }}" class="sg-sedang mb-4" data-kirim data-jaga-perubahan>
+    @csrf @method('PUT')
+    <section class="sg-kartu" aria-labelledby="judul-teks-hero">
+        <h2 class="sg-kartu-judul" id="judul-teks-hero"><i class="fa-solid fa-heading" aria-hidden="true"></i> Teks hero beranda</h2>
+        <p class="sg-bantu mt-0 mb-3">Tampil tetap di atas semua foto banner; carousel hanya menggeser foto.</p>
+        <div class="sg-field">
+            <label class="sg-label" for="f-hero_judul">Judul <span class="sg-wajib" aria-hidden="true">*</span></label>
+            <input type="text" id="f-hero_judul" name="hero_judul" required maxlength="{{ \App\Services\TeksHero::MAKS_JUDUL }}" autocomplete="off"
+                   value="{{ old('hero_judul', $teksHero['judul']) }}"
+                   class="form-control @error('hero_judul') is-invalid @enderror"
+                   aria-describedby="bantu-hero_judul{{ $errors->has('hero_judul') ? ' g-hero_judul' : '' }}" @error('hero_judul') aria-invalid="true" @enderror>
+            @include('admin.layouts._galat', ['k' => 'hero_judul'])
+            <p class="sg-bantu" id="bantu-hero_judul">Maks. {{ \App\Services\TeksHero::MAKS_JUDUL }} karakter; ideal ≤ 40 agar tampil 2 baris.</p>
+        </div>
+        <div class="sg-field">
+            <label class="sg-label" for="f-hero_subjudul">Subjudul <span class="fw-normal sg-muted">(opsional)</span></label>
+            <textarea id="f-hero_subjudul" name="hero_subjudul" rows="3" maxlength="{{ \App\Services\TeksHero::MAKS_SUBJUDUL }}"
+                      class="form-control @error('hero_subjudul') is-invalid @enderror"
+                      aria-describedby="bantu-hero_subjudul{{ $errors->has('hero_subjudul') ? ' g-hero_subjudul' : '' }}" @error('hero_subjudul') aria-invalid="true" @enderror>{{ old('hero_subjudul', $teksHero['subjudul']) }}</textarea>
+            @include('admin.layouts._galat', ['k' => 'hero_subjudul'])
+            <p class="sg-bantu" id="bantu-hero_subjudul">Maks. {{ \App\Services\TeksHero::MAKS_SUBJUDUL }} karakter; ideal ≤ 120. Kosongkan bila tidak ingin ditampilkan.</p>
+        </div>
+        <div class="sg-form-aksi sg-rata-kanan mt-3">
+            <button type="submit" class="sg-btn sg-btn-utama" data-teks-kirim="Menyimpan…"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Simpan teks hero</button>
+        </div>
+    </section>
+</form>
+
 @if ($banner->isEmpty())
     <div class="sg-kosong">
         <span class="sg-kosong-ikon"><i class="fa-solid fa-images" aria-hidden="true"></i></span>
         <h2>Belum ada banner</h2>
-        <p>Banner aktif tampil bergantian di beranda website.</p>
+        <p>Foto banner aktif tampil bergantian di beranda website.</p>
         <a href="{{ route('admin.banner.create') }}" class="sg-btn sg-btn-utama"><i class="fa-solid fa-plus" aria-hidden="true"></i> Tambah Banner</a>
     </div>
 @else

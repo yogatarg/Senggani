@@ -119,6 +119,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth.admin', 'peran:admin']
 
     // ── Katalog situs (khusus admin; menu memakai Gate 'kelola-katalog' dengan aturan yang sama) ──
 
+    // Teks hero beranda (statis untuk semua slide); didaftarkan sebelum resource agar tidak tertangkap banner/{banner}
+    Route::put('banner/teks-hero', [BannerController::class, 'simpanTeksHero'])->name('banner.teks-hero');
     Route::resource('banner', BannerController::class)->except(['show']);
     Route::patch('banner/{banner}/aktif', [BannerController::class, 'toggleAktif'])
         ->name('banner.aktif');

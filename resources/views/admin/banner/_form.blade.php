@@ -18,14 +18,14 @@
             <input type="text" id="f-judul" name="judul" value="{{ old('judul', $bn?->judul) }}" required
                    class="form-control @error('judul') is-invalid @enderror" aria-describedby="bantu-judul @error('judul') g-judul @enderror" @error('judul') aria-invalid="true" @enderror>
             @include('admin.layouts._galat', ['k' => 'judul'])
-            <p class="sg-bantu" id="bantu-judul">Ideal ≤ 40 karakter agar tampil 2 baris.</p>
+            <p class="sg-bantu" id="bantu-judul">Dipakai sebagai teks alternatif (alt) foto dan keterangan di daftar banner, tidak tampil sebagai judul di beranda. Tulis isi fotonya, mis. "Paperbag kraft logo emas". Judul & subjudul beranda diatur di kartu "Teks hero" pada halaman Banner.</p>
         </div>
         <div class="sg-field">
             <label class="sg-label" for="f-deskripsi">Deskripsi <span class="fw-normal sg-muted">(opsional)</span></label>
             <textarea id="f-deskripsi" name="deskripsi" rows="4" class="form-control @error('deskripsi') is-invalid @enderror"
                       aria-describedby="bantu-deskripsi @error('deskripsi') g-deskripsi @enderror" @error('deskripsi') aria-invalid="true" @enderror>{{ old('deskripsi', $bn?->deskripsi) }}</textarea>
             @include('admin.layouts._galat', ['k' => 'deskripsi'])
-            <p class="sg-bantu" id="bantu-deskripsi">Ideal ≤ 120 karakter (maks. 3 baris tampil).</p>
+            <p class="sg-bantu" id="bantu-deskripsi">Catatan internal tentang foto ini; tidak tampil di beranda.</p>
         </div>
         <div class="sg-field">
             <label class="sg-label" for="f-tautan">Tautan <span class="fw-normal sg-muted">(opsional)</span></label>
