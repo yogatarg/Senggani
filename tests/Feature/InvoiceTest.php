@@ -31,6 +31,8 @@ class InvoiceTest extends TestCase
 
         $this->travelTo(now()->setDate(2026, 11, 23)->setTime(9, 0));
         Storage::fake('local');
+        Storage::fake('public');
+        Storage::fake('cadangan');
 
         $this->admin    = Admin::factory()->create(['nama' => 'Rina CS']);
         $this->produksi = Admin::factory()->produksi()->create(['nama' => 'Ayah']);

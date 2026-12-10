@@ -14,10 +14,17 @@ use Illuminate\Support\Facades\Storage;
  * invoice (disk privat) yang pesanannya sudah tidak ada atau berumur lebih dari UMUR_CACHE_HARI.
  * Pesanan yang di-soft-delete masih dianggap ada (bisa dipulihkan).
  * Tanpa --hapus hanya menampilkan daftar; .gitignore tidak pernah disentuh.
+ *
+ * Pengaman --hapus:
+ * - Di environment testing, perintah menolak menghapus bila disk public/cache invoice bukan disk palsu
+ *   (Storage::fake), supaya test suite tidak pernah menghapus foto asli di laptop.
+ * - Bila SEMUA file di disk public terdeteksi yatim (database kosong/salah sambung), tidak ada yang dihapus
+ *   kecuali diberi --paksa.
  */
 class GambarYatim extends Command
 {
-    protected $signature = 'gambar:yatim {--hapus : Hapus permanen file yatim yang ditemukan}';
+    protected $signature = 'gambar:yatim {--hapus : Hapus permanen file yatim yang ditemukan}
+                                         {--paksa : Tetap hapus walaupun semua file di disk public terdeteksi yatim}';
 
     protected $description = 'Tampilkan (atau hapus) file gambar yatim di disk public dan cache PDF invoice yang yatim/kedaluwarsa';
 
@@ -34,6 +41,16 @@ class GambarYatim extends Command
     {
         $disk = Storage::disk('public');
 
+        if ($this->option('hapus') && app()->environment('testing')) {
+            foreach (['public', PengaturanInvoice::DISK] as $nama) {
+                if (! self::diskPalsu($nama)) {
+                    $this->error("Menolak menghapus: environment testing tetapi disk '{$nama}' bukan disk palsu (Storage::fake). Tidak ada yang dihapus.");
+
+                    return self::FAILURE;
+                }
+            }
+        }
+
         $rujukan = [];
         foreach (self::KOLOM as $tabel => $kolom) {
             foreach ($kolom as $k) {
@@ -43,10 +60,8 @@ class GambarYatim extends Command
             }
         }
 
-        $yatim = array_values(array_filter(
-            $disk->allFiles(),
-            fn ($f) => basename($f) !== '.gitignore' && ! isset($rujukan[$f])
-        ));
+        $semua = array_values(array_filter($disk->allFiles(), fn ($f) => basename($f) !== '.gitignore'));
+        $yatim = array_values(array_filter($semua, fn ($f) => ! isset($rujukan[$f])));
 
         $total = 0;
         foreach ($yatim as $f) {
@@ -54,6 +69,13 @@ class GambarYatim extends Command
             $this->line(sprintf('%s (%.2f MB)', $f, $ukuran / 1048576));
         }
         $this->info(sprintf('%d file yatim, total %.2f MB.', count($yatim), $total / 1048576));
+
+        if ($this->option('hapus') && $yatim && count($yatim) === count($semua) && ! $this->option('paksa')) {
+            $this->error('Semua file terdeteksi yatim — kemungkinan database kosong/salah; tidak ada yang dihapus.');
+            $this->line('Bila memang benar semua file tidak terpakai, jalankan lagi dengan --hapus --paksa.');
+
+            return self::FAILURE;
+        }
 
         if ($this->option('hapus') && $yatim) {
             $disk->delete($yatim);
@@ -63,6 +85,26 @@ class GambarYatim extends Command
         $this->cacheInvoice();
 
         return self::SUCCESS;
+    }
+
+    /**
+     * True bila disk sudah diganti Storage::fake(): root-nya berada di storage/framework/testing/disks
+     * (termasuk akhiran token tes paralel). Disk non-lokal atau root lain dianggap asli.
+     */
+    public static function diskPalsu(string $nama): bool
+    {
+        try {
+            $root = Storage::disk($nama)->path('');
+        } catch (\Throwable) {
+            return false;
+        }
+
+        $normal = fn (string $p) => rtrim(str_replace('\\', '/', $p), '/') . '/';
+
+        return str_starts_with(
+            strtolower($normal($root)),
+            strtolower($normal(storage_path('framework/testing/disks')))
+        );
     }
 
     private function cacheInvoice(): void
