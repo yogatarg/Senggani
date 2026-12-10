@@ -44,16 +44,38 @@ class HalamanKategoriBannerTest extends TestCase
             ->assertRedirect(route('produk.index'));
     }
 
-    public function test_beranda_mengirim_semua_kategori_tanpa_batas(): void
+    public function test_beranda_tidak_lagi_menampilkan_section_kategori(): void
     {
-        $semua = KategoriProduk::factory()->count(8)->create();
+        $kat = KategoriProduk::factory()->create(['nama_kategori' => 'Kategori Uji Beranda']);
 
+        // Section "Kategori produk" dihapus dari beranda (revisi 2026-12-10); filter di /produk tetap
         $this->get('/')
             ->assertOk()
-            ->assertViewHas('kategori', fn ($data) => $data->count() === 8
-                && $data->pluck('id')->all() === $semua->pluck('id')->sort()->values()->all())
+            ->assertViewMissing('kategori')
+            ->assertDontSee('Kategori produk')
             ->assertDontSee('/kategori/', false)
-            ->assertSee(route('produk.index', ['kategori' => $semua->first()->slug]), false);
+            ->assertDontSee(route('produk.index', ['kategori' => $kat->slug]), false);
+
+        $this->get(route('produk.index'))
+            ->assertOk()
+            ->assertSee(route('produk.index', ['kategori' => $kat->slug]), false);
+    }
+
+    public function test_beranda_hero_statis_dan_faq_tanpa_pertanyaan_yang_dihapus(): void
+    {
+        $isi = $this->get('/')->assertOk()->getContent();
+
+        // Satu h1 saja (teks hero statis di luar carousel)
+        $this->assertSame(1, substr_count($isi, '<h1'));
+
+        foreach ([
+            'Berapa minimal order (MOQ) untuk setiap produk?',
+            'Apakah bisa kirim ke luar Yogyakarta?',
+            'Apakah bisa memesan sampel dulu?',
+        ] as $tanya) {
+            $this->assertStringNotContainsString($tanya, $isi); // halaman & JSON-LD FAQPage
+        }
+        $this->assertStringContainsString('"@type":"FAQPage"', $isi);
     }
 
     // ── Data MOQ beranda ───────────────────────────────────

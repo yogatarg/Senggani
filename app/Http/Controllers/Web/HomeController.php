@@ -15,12 +15,10 @@ class HomeController extends Controller
         $banner   = Banner::where('aktif', true)->get();
         // Teks hero statis (sama untuk semua slide); judul/deskripsi banner hanya untuk alt foto
         ['judul' => $heroJudul, 'subjudul' => $heroSubjudul] = $teksHero->ambil();
-        // Halaman /kategori sudah dihapus, jadi beranda menampilkan semua kategori
-        $kategori = KategoriProduk::withCount('produk')->orderBy('id')->get();
         $produk   = Produk::with('kategori')->latest()->take(6)->get();
 
-        // Data modal "Minimal order per produk": per kategori (urutan sama dengan beranda),
-        // kategori tanpa produk tidak ikut. Format "500 pcs" / "Tanpa minimum" dikerjakan di view.
+        // Data modal "Minimal order per produk": per kategori,
+        // kategori tanpa produk tidak ikut (urut id). Format "500 pcs" / "Tanpa minimum" dikerjakan di view.
         $moq = KategoriProduk::with(['produk' => fn ($q) => $q
                 ->select('id', 'kategori_id', 'nama_produk', 'slug', 'minimal_pesan')
                 ->orderBy('nama_produk')])
@@ -34,6 +32,6 @@ class HomeController extends Controller
             ->orderBy('nama_produk')
             ->get(['id', 'nama_produk', 'slug', 'minimal_pesan']);
 
-        return view('web.home.index', compact('banner', 'heroJudul', 'heroSubjudul', 'kategori', 'produk', 'moq', 'moqLainnya'));
+        return view('web.home.index', compact('banner', 'heroJudul', 'heroSubjudul', 'produk', 'moq', 'moqLainnya'));
     }
 }

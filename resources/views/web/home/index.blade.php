@@ -41,41 +41,38 @@
     @endphp
 
     {{-- ═══════════════════════════════════════
-     1. HERO: teks kiri + kotak foto 4:3 kanan (HP: bertumpuk)
+     1. HERO: teks statis kiri (judul/subjudul dari admin) + kotak foto 4:3 kanan
+        yang berganti otomatis. Hanya foto yang bergeser. HP: bertumpuk.
 ═══════════════════════════════════════ --}}
     <section class="hero-banner" aria-label="Sorotan">
-        @if ($banner->count() > 0)
-            <div id="heroBanner" class="carousel slide" data-bs-interval="6000" data-bs-touch="true">
-                <div class="carousel-inner">
-                    @foreach ($banner as $i => $item)
-                        @php
-                            $pertama = $i === 0;
-                            $pakaiKotak = filled($item->gambar_kotak);
-                            $gambarUtama = $pakaiKotak ? $item->gambar_kotak : $item->gambar;
-                        @endphp
-                        <div class="carousel-item {{ $pertama ? 'active' : '' }}">
-                            <div class="container">
-                                <div class="row align-items-center g-0 gx-lg-5">
-                                    <div class="col-lg-6">
-                                        <div class="hero-teks">
-                                            {{-- Slide pertama = judul utama halaman (h1); slide lain h2 --}}
-                                            @if ($pertama)
-                                                <h1 class="hero-judul">{{ $item->judul }}</h1>
-                                            @else
-                                                <h2 class="hero-judul">{{ $item->judul }}</h2>
-                                            @endif
-                                            @if ($item->deskripsi)
-                                                <p class="hero-sub">{{ $item->deskripsi }}</p>
-                                            @endif
-                                            <a href="https://wa.me/{{ $waBeranda }}" target="_blank" rel="noopener"
-                                                class="btn btn-primary btn-banner-wa">
-                                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                                                Konsultasi Sekarang
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-6">
-                                        <div class="hero-kotak">
+        <div class="container">
+            <div class="row align-items-center g-0 gx-lg-5">
+                <div class="col-lg-6">
+                    <div class="hero-teks">
+                        <h1 class="hero-judul">{{ $heroJudul }}</h1>
+                        @if (filled($heroSubjudul))
+                            <p class="hero-sub">{{ $heroSubjudul }}</p>
+                        @endif
+                        <a href="https://wa.me/{{ $waBeranda }}" target="_blank" rel="noopener"
+                            class="btn btn-primary btn-banner-wa">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            Konsultasi Sekarang
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-kotak">
+                        @if ($banner->count() > 0)
+                            <div id="heroBanner" class="carousel slide" data-bs-interval="6000" data-bs-touch="true"
+                                role="region" aria-roledescription="carousel" aria-label="Foto produk">
+                                <div class="carousel-inner">
+                                    @foreach ($banner as $i => $item)
+                                        @php
+                                            $pertama = $i === 0;
+                                            $pakaiKotak = filled($item->gambar_kotak);
+                                            $gambarUtama = $pakaiKotak ? $item->gambar_kotak : $item->gambar;
+                                        @endphp
+                                        <div class="carousel-item {{ $pertama ? 'active' : '' }}">
                                             <picture>
                                                 @if (! $pakaiKotak && $item->gambar_mobile)
                                                     <source media="(max-width: 991.98px)"
@@ -88,59 +85,39 @@
                                                     decoding="async">
                                             </picture>
                                         </div>
-                                    </div>
+                                    @endforeach
                                 </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
 
-                @if ($banner->count() > 1)
-                    <div class="container">
-                        <div class="hero-kontrol">
-                            <button class="hero-panah" type="button" data-bs-target="#heroBanner" data-bs-slide="prev">
-                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                                <span class="visually-hidden">Sebelumnya</span>
-                            </button>
-                            <div class="carousel-indicators">
-                                @foreach ($banner as $i => $item)
-                                    <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="{{ $i }}"
-                                        aria-label="Banner {{ $i + 1 }}" class="{{ $i === 0 ? 'active' : '' }}"
-                                        @if ($i === 0) aria-current="true" @endif></button>
-                                @endforeach
+                                @if ($banner->count() > 1)
+                                    {{-- Tombol geser di atas foto, pojok kanan bawah --}}
+                                    <div class="hero-kontrol">
+                                        <button class="hero-panah" type="button" data-bs-target="#heroBanner" data-bs-slide="prev">
+                                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Foto sebelumnya</span>
+                                        </button>
+                                        <div class="carousel-indicators">
+                                            @foreach ($banner as $i => $item)
+                                                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="{{ $i }}"
+                                                    aria-label="Foto {{ $i + 1 }}" class="{{ $i === 0 ? 'active' : '' }}"
+                                                    @if ($i === 0) aria-current="true" @endif></button>
+                                            @endforeach
+                                        </div>
+                                        <button class="hero-panah" type="button" data-bs-target="#heroBanner" data-bs-slide="next">
+                                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Foto berikutnya</span>
+                                        </button>
+                                    </div>
+                                @endif
                             </div>
-                            <button class="hero-panah" type="button" data-bs-target="#heroBanner" data-bs-slide="next">
-                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                                <span class="visually-hidden">Berikutnya</span>
-                            </button>
-                        </div>
-                    </div>
-                @endif
-            </div>
-        @else
-            {{-- Fallback tanpa banner aktif: tata letak sama, tanpa carousel --}}
-            <div class="container">
-                <div class="row align-items-center g-0 gx-lg-5">
-                    <div class="col-lg-6">
-                        <div class="hero-teks">
-                            <h1 class="hero-judul">{{ $namaUsahaBeranda }}</h1>
-                            <p class="hero-sub">Spesialis packaging berkualitas untuk bisnis Anda</p>
-                            <a href="https://wa.me/{{ $waBeranda }}" target="_blank" rel="noopener"
-                                class="btn btn-primary btn-banner-wa">
-                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                                Konsultasi Sekarang
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="hero-kotak">
+                        @else
+                            {{-- Tanpa banner aktif: foto bawaan, tanpa carousel --}}
                             <img src="{{ asset('og-image.jpg') }}" alt="{{ $namaUsahaBeranda }}" width="1200"
                                 height="630" loading="eager" fetchpriority="high" decoding="async">
-                        </div>
+                        @endif
                     </div>
                 </div>
             </div>
-        @endif
+        </div>
     </section>
 
     {{-- ═══════════════════════════════════════
@@ -154,7 +131,7 @@
                     <h2 class="moq-judul" id="moq-judul">Cocok untuk usaha dari semua skala.</h2>
                     <p class="moq-sub">Cek minimal order untuk kebutuhan kemasan Anda.</p>
                 </div>
-                <button type="button" class="btn btn-sg-gelap moq-tombol" data-bs-toggle="modal"
+                <button type="button" class="btn btn-primary moq-tombol" data-bs-toggle="modal"
                     data-bs-target="#modalMoq" aria-haspopup="dialog">
                     Lihat Minimal Order <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </button>
@@ -203,29 +180,7 @@
     </div>
 
     {{-- ═══════════════════════════════════════
-     3. KATEGORI PRODUK
-═══════════════════════════════════════ --}}
-    <section class="sg-section" id="kategori" aria-labelledby="kategori-judul">
-        <div class="container">
-            <div class="section-head fade-up">
-                <h2 class="section-title" id="kategori-judul">Kategori produk</h2>
-                <p class="section-sub">Temukan berbagai jenis kemasan sesuai kebutuhan bisnis Anda</p>
-            </div>
-
-            <div class="row g-3 g-md-4 justify-content-center">
-                @forelse($kategori as $item)
-                    @include('web.partials.kartu-kategori', ['item' => $item])
-                @empty
-                    <div class="col-12 text-center text-muted">
-                        <p>Belum ada kategori tersedia.</p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </section>
-
-    {{-- ═══════════════════════════════════════
-     4. PRODUK TERBARU
+     3. PRODUK TERBARU
 ═══════════════════════════════════════ --}}
     <section class="sg-section pt-0" id="produk" aria-labelledby="produk-judul">
         <div class="container">
@@ -255,8 +210,22 @@
     </section>
 
     {{-- ═══════════════════════════════════════
-     5. KEUNGGULAN (isi tidak diubah; #3–5 dibatalkan)
+     4. KEUNGGULAN: 5 kartu (desktop 1 baris; tablet & HP 2–2–1, kartu ke-5 di tengah)
 ═══════════════════════════════════════ --}}
+    @php
+        $keunggulan = [
+            ['icon' => 'fa-pen-ruler', 'judul' => 'Konsultasi & Desain Gratis',
+                'desc' => 'Ceritakan kebutuhan Anda, kami bantu desainnya tanpa biaya (S&K berlaku). Tersedia juga jasa desain berbayar.'],
+            ['icon' => 'fa-box-open', 'judul' => 'Bisa Pesan Sampel',
+                'desc' => 'Pesan sampel berbayar lebih dulu supaya Anda yakin dengan hasilnya sebelum cetak dalam jumlah banyak.'],
+            ['icon' => 'fa-boxes-stacked', 'judul' => 'Minimal Order Rendah',
+                'desc' => 'Cocok untuk UMKM dan bisnis skala kecil, minimal order sangat terjangkau.'],
+            ['icon' => 'fa-gem', 'judul' => 'Hasil Premium & Elegan',
+                'desc' => 'Dikerjakan teliti sampai ke detail, sehingga kemasan Anda tampil rapi dan berkelas.'],
+            ['icon' => 'fa-truck-fast', 'judul' => 'Kirim ke Seluruh Indonesia',
+                'desc' => 'Di mana pun usaha Anda berada, pesanan kami kirim sampai ke alamat Anda.'],
+        ];
+    @endphp
     <section class="sg-section pt-0" id="tentang" aria-labelledby="tentang-judul">
         <div class="container">
             <div class="section-head fade-up">
@@ -264,34 +233,20 @@
                 <p class="section-sub">Kami hadir untuk memenuhi kebutuhan packaging bisnis Anda</p>
             </div>
 
-            <div class="row g-4 text-center">
-                <div class="col-md-3">
-                    <div class="keunggulan-icon" aria-hidden="true"><i class="fas fa-pencil-ruler"></i></div>
-                    <h3 class="keunggulan-judul">Konsultasi Desain Gratis</h3>
-                    <p class="keunggulan-desk">Gratis desain untuk layout sederhana (teks &amp; logo). Desain lebih kompleks
-                        mulai Rp50.000.</p>
-                </div>
-                <div class="col-md-3">
-                    <div class="keunggulan-icon" aria-hidden="true"><i class="fas fa-boxes"></i></div>
-                    <h3 class="keunggulan-judul">Minimal Order Rendah</h3>
-                    <p class="keunggulan-desk">Cocok untuk UMKM dan bisnis skala kecil, minimal order sangat terjangkau.</p>
-                </div>
-                <div class="col-md-3">
-                    <div class="keunggulan-icon" aria-hidden="true"><i class="fas fa-award"></i></div>
-                    <h3 class="keunggulan-judul">Bahan Berkualitas</h3>
-                    <p class="keunggulan-desk">Menggunakan bahan pilihan yang ramah lingkungan dan tahan lama.</p>
-                </div>
-                <div class="col-md-3">
-                    <div class="keunggulan-icon" aria-hidden="true"><i class="fas fa-shipping-fast"></i></div>
-                    <h3 class="keunggulan-judul">Produksi Cepat</h3>
-                    <p class="keunggulan-desk">Estimasi produksi cepat dengan kualitas yang tetap terjaga.</p>
-                </div>
-            </div>
+            <ul class="keunggulan-daftar">
+                @foreach ($keunggulan as $item)
+                    <li class="keunggulan-kartu">
+                        <div class="keunggulan-icon" aria-hidden="true"><i class="fas {{ $item['icon'] }}"></i></div>
+                        <h3 class="keunggulan-judul">{{ $item['judul'] }}</h3>
+                        <p class="keunggulan-desk">{{ $item['desc'] }}</p>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </section>
 
     {{-- ═══════════════════════════════════════
-     6. ALUR PEMESANAN: kartu makin pekat mengikuti kemajuan pesanan
+     5. ALUR PEMESANAN: kartu selang-seling ivory & maroon
 ═══════════════════════════════════════ --}}
     @php
         $alur = [
@@ -329,7 +284,7 @@
     </section>
 
     {{-- ═══════════════════════════════════════
-     7. FAQ (dari config/faq.php; tidak dirender bila kosong)
+     6. FAQ (dari config/faq.php; tidak dirender bila kosong)
 ═══════════════════════════════════════ --}}
     @if ($faq->isNotEmpty())
         <section class="sg-section pt-0" id="faq" aria-labelledby="faq-judul">
@@ -360,7 +315,7 @@
     @endif
 
     {{-- ═══════════════════════════════════════
-     8. CTA WHATSAPP (selebar layar, sudut siku)
+     7. CTA WHATSAPP (selebar layar, sudut siku)
 ═══════════════════════════════════════ --}}
     <section class="cta-section" id="kontak" aria-labelledby="kontak-judul">
         <div class="container">
@@ -372,7 +327,7 @@
             </p>
             <a href="https://wa.me/{{ $waBeranda }}?text=Halo%20Senggani%20Paperbag%20%26%20Packaging%2C%20saya%20ingin%20konsultasi%20mengenai%20packaging."
                 target="_blank" rel="noopener" class="btn btn-sg-terang">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i>Konsultasi Sekarang via WhatsApp
+                <i class="fab fa-whatsapp cta-tombol-ikon" aria-hidden="true"></i>Konsultasi Sekarang via WhatsApp
             </a>
         </div>
     </section>

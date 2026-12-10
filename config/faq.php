@@ -6,7 +6,8 @@
 |--------------------------------------------------------------------------
 |
 | Dipakai halaman/seksi FAQ, data terstruktur FAQPage, dan llms.txt.
-| Final, disetujui fakta dari pengguna 2026-10-25.
+| Final, disetujui fakta dari pengguna 2026-10-25. Revisi 2026-12-10: pertanyaan
+| MOQ, kirim luar Yogyakarta, dan sampel dihapus (sudah dijawab di beranda).
 | Jawaban berupa teks polos (tanpa HTML/markdown) supaya sama persis
 | di halaman dan di JSON-LD.
 |
@@ -23,10 +24,6 @@ return [
             'jawab' => 'Pemesanan dilakukan lewat WhatsApp di 0838-2920-8316. Kirimkan jenis kemasan, ukuran, jumlah, bahan, dan finishing yang Anda inginkan, atau tekan tombol "Pesan via WhatsApp" di halaman produk. Setelah desain dan harga disepakati, pesanan dikonfirmasi dengan DP minimal 50%.',
         ],
         [
-            'tanya' => 'Berapa minimal order (MOQ) untuk setiap produk?',
-            'jawab' => 'Minimal order berbeda untuk setiap produk: hard box, paperbag, dan undangan tanpa minimum; soft box dan folding box minimal 100 pcs; stiker dan label minimal 1 lembar A3; kantong makanan minimal 1.000 pcs. Untuk produk lainnya, silakan hubungi kami lewat WhatsApp.',
-        ],
-        [
             'tanya' => 'Berapa harga kemasannya?',
             'jawab' => 'Harga tidak tetap karena dihitung dari bahan, ukuran, jumlah, dan finishing yang dipilih. Kirim spesifikasi Anda lewat WhatsApp untuk konsultasi dan penawaran harga.',
         ],
@@ -41,14 +38,6 @@ return [
         [
             'tanya' => 'Berapa lama proses produksinya?',
             'jawab' => 'Produksi normalnya memakan waktu 7–14 hari kerja setelah desain final. Lama produksi tergantung antrean dan jumlah pesanan. Bila Anda punya deadline tertentu, silakan hubungi admin.',
-        ],
-        [
-            'tanya' => 'Apakah bisa kirim ke luar Yogyakarta?',
-            'jawab' => 'Bisa, kami mengirim pesanan ke seluruh Indonesia. Untuk meminimalkan ongkos kirim, Anda bisa checkout lewat toko Shopee kami; tanyakan link-nya ke admin.',
-        ],
-        [
-            'tanya' => 'Apakah bisa memesan sampel dulu?',
-            'jawab' => 'Bisa, sampel tersedia dan berbayar. Pengerjaan sampel memakan waktu 3–7 hari.',
         ],
     ],
 

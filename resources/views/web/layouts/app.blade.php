@@ -228,6 +228,8 @@
         $keBagian = fn (string $id) => request()->routeIs('home') ? '#' . $id : route('home') . '#' . $id;
     @endphp
     <header class="nav-shell">
+        {{-- Navbar di dalam .container: tepi kiri-kanannya sejajar dengan konten di bawahnya --}}
+        <div class="container">
         <nav class="navbar navbar-expand-lg navbar-senggani" aria-label="Menu utama">
             <div class="container-fluid">
                 <a class="navbar-brand" href="{{ route('home') }}">
@@ -258,6 +260,7 @@
                 </div>
             </div>
         </nav>
+        </div>
     </header>
 
     {{-- ═══════════════════════════════════════

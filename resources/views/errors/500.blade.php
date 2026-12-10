@@ -13,7 +13,7 @@
     @include('web.partials.font')
     <style>
         :root {
-            --sg-offwhite: #F8F6F0;
+            --sg-offwhite: #FDFCF8;
             --sg-maroon: #701F2D;
             --sg-maroon-tua: #5A1824;
             --sg-charcoal: #292523;
